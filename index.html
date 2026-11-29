@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d0d25">
   <title>Saffron Palace | Authentic Indian Fine Dining</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,7 @@
   <header class="site-header" id="top">
     <div class="ornament-bar" aria-hidden="true"></div>
     <div class="container nav-container">
-      <a class="logo" href="#home" aria-label="Saffron Palace home">
+      <a class="logo" href="index.html" aria-label="Saffron Palace home">
         <span class="logo-mark">ॐ</span>
         Saffron Palace
       </a>
@@ -21,20 +22,32 @@
         <a class="nav-link" href="#home">Home</a>
         <a class="nav-link" href="#menu">Menu</a>
         <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#reservations">Reservations</a>
+        <a class="nav-link nav-link--mobile" href="reservation.html">Reservations</a>
         <a class="nav-link" href="#catering">Catering</a>
+        <a class="nav-link nav-link--mobile" href="profile.html">Profile</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <label class="theme-switch" aria-label="Festival theme selector">
-          <span class="switch-label">Festive Aura</span>
-          <select id="festival-select" aria-label="Choose festival theme">
-            <option value="classic">Classic</option>
-            <option value="diwali">Diwali Glow</option>
-            <option value="holi">Holi Bloom</option>
-            <option value="monsoon">Monsoon Spice</option>
-          </select>
-        </label>
+        <button class="icon-btn cart-trigger" id="cart-trigger" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <a class="btn primary nav-reserve" href="reservation.html">Reservation</a>
+        <button class="auth-trigger" id="auth-trigger" type="button">
+          <span class="full-label">Login / Register</span>
+          <span class="short-label">Sign in</span>
+        </button>
+        <div class="user-menu" id="user-menu" hidden>
+          <button class="user-chip" id="user-chip" type="button" aria-haspopup="true" aria-expanded="false">
+            <img id="user-avatar" alt="" width="30" height="30" />
+            <span id="user-name">My profile</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown" hidden>
+            <a href="profile.html">My Profile</a>
+            <a href="reservation.html">Book a Table</a>
+            <button type="button" id="logout-btn">Log out</button>
+          </div>
+        </div>
         <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
           <span></span>
           <span class="spice-dot" aria-hidden="true">🌶️</span>
@@ -53,7 +66,7 @@
         <p class="tagline">Authentic Indian Flavors wrapped in fine-dining elegance</p>
         <div class="hero-actions">
           <a href="#menu" class="btn primary">Explore Menu</a>
-          <a href="#reservations" class="btn secondary">Book Table</a>
+          <a href="reservation.html" class="btn secondary">Book Table</a>
         </div>
         <div class="cultural-highlights">
           <span class="badge">Heritage Recipes</span>
@@ -63,7 +76,7 @@
       </div>
     </section>
 
-    <section class="section festival-banner" aria-label="Festival announcements">
+    <section class="section festival-banner" aria-label="Seasonal celebrations">
       <div class="container festival-grid">
         <div>
           <p class="eyebrow">Seasonal Celebrations</p>
@@ -171,77 +184,118 @@
         </div>
         <div class="menu-grid" role="list">
           <article class="menu-card" role="listitem" data-category="appetizers" data-spice="1">
-            <div class="menu-info">
-              <p class="menu-category">Appetizers</p>
-              <h3>Pani Puri Flight</h3>
-              <p>Six flavored waters &mdash; tamarind, kokum, and jaljeera &mdash; served with crispy puri shots.</p>
-              <div class="dietary-icons"><span aria-label="Vegetarian">🪴</span></div>
-              <p class="chef-star">Chef's Pick</p>
+            <div class="menu-thumb">
+              <img src="assests/menu/pani-puri.jpg" alt="Pani puri flight with six flavoured waters" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$14</p>
-              <p class="spice-meter" aria-hidden="true">🌶</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Appetizers</p>
+                <h3>Pani Puri Flight</h3>
+                <p>Six flavored waters &mdash; tamarind, kokum, and jaljeera &mdash; served with crispy puri shots.</p>
+                <div class="dietary-icons"><span aria-label="Vegetarian">🪴</span></div>
+                <p class="chef-star">Chef's Pick</p>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹240</p>
+                <p class="spice-meter" aria-hidden="true">🌶</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="pani-puri" data-name="Pani Puri Flight" data-price="240" data-image="assests/menu/pani-puri.jpg">Add to Cart</button>
             </div>
           </article>
+
           <article class="menu-card" role="listitem" data-category="mains" data-spice="3">
-            <div class="menu-info">
-              <p class="menu-category">Main Course</p>
-              <h3>Coastal Malabar Curry</h3>
-              <p>Coconut milk curry with curry-leaf tempered tiger prawns and appam.</p>
-              <div class="dietary-icons"><span aria-label="Gluten free">🌾✕</span></div>
+            <div class="menu-thumb">
+              <img src="assests/menu/malabar-curry.jpg" alt="Coastal Malabar prawn curry served with appam" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$28</p>
-              <p class="spice-meter" aria-hidden="true">🌶🌶🌶</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Main Course</p>
+                <h3>Coastal Malabar Curry</h3>
+                <p>Coconut milk curry with curry-leaf tempered tiger prawns and appam.</p>
+                <div class="dietary-icons"><span aria-label="Gluten free">🌾✕</span></div>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹780</p>
+                <p class="spice-meter" aria-hidden="true">🌶🌶🌶</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="malabar-curry" data-name="Coastal Malabar Curry" data-price="780" data-image="assests/menu/malabar-curry.jpg">Add to Cart</button>
             </div>
           </article>
+
           <article class="menu-card" role="listitem" data-category="mains" data-spice="2">
-            <div class="menu-info">
-              <p class="menu-category">Main Course</p>
-              <h3>Lucknowi Kofta Qorma</h3>
-              <p>Saffron cashew gravy with melt-in-mouth vegetable koftas, finished with ittar.</p>
-              <div class="dietary-icons"><span aria-label="Vegan">🌿</span></div>
+            <div class="menu-thumb">
+              <img src="assests/menu/kofta-qorma.jpg" alt="Lucknowi kofta qorma in a copper handi" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$24</p>
-              <p class="spice-meter" aria-hidden="true">🌶🌶</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Main Course</p>
+                <h3>Lucknowi Kofta Qorma</h3>
+                <p>Saffron cashew gravy with melt-in-mouth vegetable koftas, finished with ittar.</p>
+                <div class="dietary-icons"><span aria-label="Vegan">🌿</span></div>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹640</p>
+                <p class="spice-meter" aria-hidden="true">🌶🌶</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="kofta-qorma" data-name="Lucknowi Kofta Qorma" data-price="640" data-image="assests/menu/kofta-qorma.jpg">Add to Cart</button>
             </div>
           </article>
+
           <article class="menu-card" role="listitem" data-category="breads" data-spice="1">
-            <div class="menu-info">
-              <p class="menu-category">Breads</p>
-              <h3>Turmeric Sourdough Naan</h3>
-              <p>Charred in clay oven, brushed with jaggery-garlic butter.</p>
-              <div class="dietary-icons"><span aria-label="Contains gluten">🌾</span></div>
+            <div class="menu-thumb">
+              <img src="assests/menu/tandoori-naan.jpg" alt="Butter-brushed tandoori naan in a basket" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$8</p>
-              <p class="spice-meter" aria-hidden="true">🌶</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Breads</p>
+                <h3>Turmeric Sourdough Naan</h3>
+                <p>Charred in clay oven, brushed with jaggery-garlic butter.</p>
+                <div class="dietary-icons"><span aria-label="Contains gluten">🌾</span></div>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹180</p>
+                <p class="spice-meter" aria-hidden="true">🌶</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="tandoori-naan" data-name="Turmeric Sourdough Naan" data-price="180" data-image="assests/menu/tandoori-naan.jpg">Add to Cart</button>
             </div>
           </article>
+
           <article class="menu-card" role="listitem" data-category="desserts" data-spice="0">
-            <div class="menu-info">
-              <p class="menu-category">Desserts</p>
-              <h3>Cardamom Saffron Kulfi</h3>
-              <p>Slow-churned pistachio kulfi with rose petal crumble.</p>
-              <div class="dietary-icons"><span aria-label="Gluten free">🌾✕</span></div>
+            <div class="menu-thumb">
+              <img src="assests/menu/saffron-kulfi.jpg" alt="Cardamom saffron kulfi with pistachio crumble" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$12</p>
-              <p class="spice-meter" aria-hidden="true">✨</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Desserts</p>
+                <h3>Cardamom Saffron Kulfi</h3>
+                <p>Slow-churned pistachio kulfi with rose petal crumble.</p>
+                <div class="dietary-icons"><span aria-label="Gluten free">🌾✕</span></div>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹260</p>
+                <p class="spice-meter" aria-hidden="true">✨</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="saffron-kulfi" data-name="Cardamom Saffron Kulfi" data-price="260" data-image="assests/menu/saffron-kulfi.jpg">Add to Cart</button>
             </div>
           </article>
+
           <article class="menu-card" role="listitem" data-category="appetizers" data-spice="2">
-            <div class="menu-info">
-              <p class="menu-category">Appetizers</p>
-              <h3>Masala Street Kebab</h3>
-              <p>Charred jackfruit seekh, mint chutney smoke dome, pickled onions.</p>
-              <div class="dietary-icons"><span aria-label="Vegan">🌿</span></div>
-              <p class="chef-star">Chef's Special</p>
+            <div class="menu-thumb">
+              <img src="assests/menu/jackfruit-kebab.jpg" alt="Charred jackfruit seekh kebabs with mint chutney" width="1184" height="880" loading="lazy" />
             </div>
-            <div class="menu-meta">
-              <p class="price">$16</p>
-              <p class="spice-meter" aria-hidden="true">🌶🌶</p>
+            <div class="menu-body">
+              <div class="menu-info">
+                <p class="menu-category">Appetizers</p>
+                <h3>Masala Street Kebab</h3>
+                <p>Charred jackfruit seekh, mint chutney smoke dome, pickled onions.</p>
+                <div class="dietary-icons"><span aria-label="Vegan">🌿</span></div>
+                <p class="chef-star">Chef's Special</p>
+              </div>
+              <div class="menu-meta">
+                <p class="price">₹420</p>
+                <p class="spice-meter" aria-hidden="true">🌶🌶</p>
+              </div>
+              <button class="btn primary menu-add" type="button" data-add-to-cart data-id="jackfruit-kebab" data-name="Masala Street Kebab" data-price="420" data-image="assests/menu/jackfruit-kebab.jpg">Add to Cart</button>
             </div>
           </article>
         </div>
@@ -275,19 +329,19 @@
         </div>
         <div class="gallery-grid">
           <figure class="gallery-card" data-caption="Tandoori flames">
-            <img src="https://images.unsplash.com/photo-1608039829574-3c9b59bdcced?auto=format&fit=crop&w=600&q=80" alt="Tandoori grill with skewers" />
+            <img src="https://images.unsplash.com/photo-1608039829574-3c9b59bdcced?auto=format&fit=crop&w=600&q=80" alt="Tandoori grill with skewers" loading="lazy" />
             <figcaption>Live tandoor theatrics</figcaption>
           </figure>
           <figure class="gallery-card" data-caption="Plated thali">
-            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=600&q=80" alt="Plated Indian thali" />
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=600&q=80" alt="Plated Indian thali" loading="lazy" />
             <figcaption>Royal thali tasting</figcaption>
           </figure>
           <figure class="gallery-card" data-caption="Dessert artistry">
-            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Indian dessert" />
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" alt="Indian dessert" loading="lazy" />
             <figcaption>Saffron dessert atelier</figcaption>
           </figure>
           <figure class="gallery-card" data-caption="Spice market">
-            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=600&q=80" alt="Indian spices" />
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=600&q=80" alt="Indian spices" loading="lazy" />
             <figcaption>Hand-ground masala bar</figcaption>
           </figure>
         </div>
@@ -300,37 +354,19 @@
           <p class="eyebrow">Reserve the Palace</p>
           <h2>Book an intimate culinary ritual</h2>
           <p>From mehendi brunches to executive dinners, the palace team tailors every seating with floral rangolis, brass thalis, and curated spice pairings.</p>
+          <ul class="reservation-points">
+            <li>Reservations open at least 30 minutes before your visit.</li>
+            <li>Our team confirms your table by email once availability is checked.</li>
+            <li>Parties of more than eight? Note it in your booking request.</li>
+          </ul>
         </div>
-        <form class="reservation-form" id="reservation-form" novalidate>
-          <label>Full Name<input type="text" name="name" placeholder="Aarav Sharma" required></label>
-          <label>Email<input type="email" name="email" placeholder="aarav@example.com" required></label>
-          <label>Phone<input type="tel" name="phone" placeholder="(+91) 98765 43210" required></label>
-          <label>Date<input type="date" name="date" required></label>
-          <label>Time<input type="time" name="time" required></label>
-          <label>Guests
-            <select name="guests" required>
-              <option value="">Select</option>
-              <option value="2">2 guests</option>
-              <option value="4">4 guests</option>
-              <option value="6">6 guests</option>
-              <option value="8+">8+ guests</option>
-            </select>
-          </label>
-          <label>Special Occasion
-            <select name="occasion" required>
-              <option value="">Choose</option>
-              <option value="birthday">Birthday</option>
-              <option value="anniversary">Anniversary</option>
-              <option value="festival">Festival Feast</option>
-              <option value="corporate">Corporate Soirée</option>
-            </select>
-          </label>
-          <label>Notes
-            <textarea name="notes" rows="3" placeholder="Allergies, seating, rituals..."></textarea>
-          </label>
-          <button type="submit" class="btn fabric">Send Namaste</button>
-          <p class="form-feedback" id="form-feedback" role="alert" aria-live="assertive"></p>
-        </form>
+        <div class="reservation-cta-card">
+          <p class="eyebrow">Table for Two or Twenty</p>
+          <h3>Reserve your seating</h3>
+          <p>Share your preferred date, time and party size &mdash; we will hold the table with brass thalis ready.</p>
+          <a href="reservation.html" class="btn primary">Make a Reservation</a>
+          <p class="reservation-mini-note">Please make your reservation at least 30 minutes in advance.</p>
+        </div>
       </div>
     </section>
 
@@ -363,7 +399,7 @@
         <article class="banquet-card">
           <h3>Traditional Banquet Packages</h3>
           <p>Choose from Mughlai Majesty, Coastal Spice Voyage, or Satvik Serenity menus. Each package includes décor styling, signature welcome drinks, and dessert safari.</p>
-          <a href="#reservations" class="btn primary">Plan an Event</a>
+          <a href="reservation.html" class="btn primary">Plan an Event</a>
         </article>
       </div>
     </section>
@@ -374,7 +410,7 @@
           <p class="eyebrow">Visit Saffron Palace</p>
           <h2>Contact & Location</h2>
           <ul class="contact-list">
-            <li><strong>Address:</strong> 27 Spice Route, Mumbai 400001</li>
+            <li><strong>Address:</strong> 123, Main Street, Lohegaon, Pune, India</li>
             <li><strong>Phone:</strong> +91 22 5555 0101</li>
             <li><strong>Email:</strong> namaste@saffronpalace.in</li>
           </ul>
@@ -386,8 +422,8 @@
           </div>
         </div>
         <div class="map-panel">
-          <div class="map-placeholder" role="img" aria-label="Map placeholder of Saffron Palace">Mumbai Fort District Map</div>
-          <p>Located near Gateway of India with valet parking and chauffeur lounge.</p>
+          <div class="map-placeholder" role="img" aria-label="Location of Saffron Palace in Lohegaon, Pune">Lohegaon &middot; Pune</div>
+          <p>123, Main Street, Lohegaon, Pune, India &mdash; with valet parking, a chauffeur lounge and easy access from Pune Airport.</p>
         </div>
       </div>
     </section>
@@ -399,22 +435,19 @@
         <p class="logo">Saffron Palace</p>
         <p>Crafting celebratory Indian dining since 1999.</p>
         <p class="cultural-note">"Athithi Devo Bhava" &mdash; every guest is divine.</p>
+        <p class="footer-address">123, Main Street, Lohegaon, Pune, India</p>
       </div>
       <div>
         <h4>Quick Links</h4>
         <a href="#menu">Menu</a>
-        <a href="#reservations">Reservations</a>
+        <a href="reservation.html">Reservations</a>
+        <a href="profile.html">Profile</a>
         <a href="#catering">Catering</a>
       </div>
       <div>
-        <h4>Newsletter</h4>
-        <form class="newsletter" id="newsletter" novalidate>
-          <label>
-            <span class="sr-only">Email address</span>
-            <input type="email" name="newsletter" placeholder="Enter email" required>
-          </label>
-          <button type="submit" class="btn secondary">Join</button>
-        </form>
+        <h4>Stay in Touch</h4>
+        <a href="tel:+912255550101">+91 22 5555 0101</a>
+        <a href="mailto:namaste@saffronpalace.in">namaste@saffronpalace.in</a>
         <div class="socials">
           <a href="#" aria-label="Instagram">ॐ</a>
           <a href="#" aria-label="Facebook">श्री</a>
@@ -422,10 +455,14 @@
         </div>
       </div>
     </div>
-    <p class="festival-note">Upcoming: Lohri smokehouse evenings | Pongal harvest brunch | Eid Dawat tasting</p>
-    <p class="copyright">© <span id="year"></span> Saffron Palace. All rights reserved.</p>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 Saffron Palace. All rights reserved.</p>
+      <p class="ownership">Ownership and maintenance by Pranav Dhumal</p>
+    </div>
   </footer>
 
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

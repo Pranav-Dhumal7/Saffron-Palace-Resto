@@ -1,17 +1,10 @@
-const hamburger = document.getElementById("hamburger");
-const primaryNav = document.getElementById("primary-nav");
-const navLinks = document.querySelectorAll(".nav-link");
-const reservationForm = document.getElementById("reservation-form");
-const formFeedback = document.getElementById("form-feedback");
+/* Saffron Palace — home page behaviour (menu filters, spice journey, testimonials). */
 const menuCards = document.querySelectorAll(".menu-card");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const spiceToggle = document.getElementById("spice-toggle");
-const festivalSelect = document.getElementById("festival-select");
 const testimonialContent = document.getElementById("testimonial-content");
 const journeySteps = document.querySelectorAll(".journey-step");
 const journeyDetail = document.getElementById("journey-detail");
-const newsletterForm = document.getElementById("newsletter");
-const yearSpan = document.getElementById("year");
 
 const testimonials = [
   {
@@ -67,6 +60,7 @@ let testimonialIndex = 0;
 let testimonialInterval;
 
 const renderTestimonial = () => {
+  if (!testimonialContent) return;
   const { text, guest, spice } = testimonials[testimonialIndex];
   const peppers = "🌶".repeat(spice);
   testimonialContent.innerHTML = `
@@ -77,6 +71,7 @@ const renderTestimonial = () => {
 };
 
 const startCarousel = () => {
+  stopCarousel();
   testimonialInterval = setInterval(() => {
     testimonialIndex = (testimonialIndex + 1) % testimonials.length;
     renderTestimonial();
@@ -85,29 +80,10 @@ const startCarousel = () => {
 
 const stopCarousel = () => clearInterval(testimonialInterval);
 
-const toggleNav = () => {
-  const expanded = hamburger.getAttribute("aria-expanded") === "true";
-  hamburger.setAttribute("aria-expanded", String(!expanded));
-  hamburger.classList.toggle("active");
-  primaryNav.classList.toggle("open");
-};
-
-const handleSmoothScroll = (event) => {
-  const targetId = event.currentTarget.getAttribute("href");
-  if (!targetId.startsWith("#")) return;
-  event.preventDefault();
-  const target = document.querySelector(targetId);
-  if (!target) return;
-  target.scrollIntoView({ behavior: "smooth" });
-  if (window.innerWidth < 768) {
-    toggleNav();
-  }
-};
-
 const filterMenu = (category) => {
   menuCards.forEach((card) => {
     const matches = category === "all" || card.dataset.category === category;
-    card.style.display = matches ? "grid" : "none";
+    card.style.display = matches ? "flex" : "none";
   });
 };
 
@@ -133,60 +109,8 @@ const handleJourneyClick = (event) => {
   `;
 };
 
-const validateReservation = (formData) => {
-  const errors = [];
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const phoneRegex = /^[\d()+\-\s]+$/;
-
-  if (!formData.name.trim()) errors.push("We need a name for the aarti plate.");
-  if (!emailRegex.test(formData.email)) errors.push("That email looks off-beat. Please recheck.");
-  if (!phoneRegex.test(formData.phone)) errors.push("Share a valid phone so we can confirm with a Namaste call.");
-  if (!formData.date) errors.push("Select a date to align the lunar calendar.");
-  if (!formData.time) errors.push("Choose a time slot for the diya lighting.");
-  if (!formData.guests) errors.push("Tell us how many guests share the thali.");
-  if (!formData.occasion) errors.push("Pick the celebration we can elevate.");
-
-  return errors;
-};
-
-const handleReservationSubmit = (event) => {
-  event.preventDefault();
-  const formData = Object.fromEntries(new FormData(event.target));
-  const errors = validateReservation(formData);
-
-  if (errors.length) {
-    formFeedback.textContent = errors[0];
-    formFeedback.style.color = "#ffb703";
-    return;
-  }
-
-  formFeedback.textContent = "Reservation request sent with incense and intent!";
-  formFeedback.style.color = "#a7f3d0";
-  console.table(formData);
-  event.target.reset();
-};
-
-const handleFestivalChange = (event) => {
-  document.body.setAttribute("data-festival", event.target.value);
-};
-
-const handleNewsletterSubmit = (event) => {
-  event.preventDefault();
-  const email = event.target.elements.newsletter.value.trim();
-  if (!email) return;
-  alert("Dhanyavaad! You are now part of the spice circle.");
-  event.target.reset();
-};
-
-const handleResize = () => {
-  if (window.innerWidth >= 768) {
-    primaryNav.classList.remove("open");
-    hamburger.classList.remove("active");
-    hamburger.setAttribute("aria-expanded", "false");
-  }
-};
-
 const initJourney = () => {
+  if (!journeyDetail) return;
   journeyDetail.innerHTML = `
     <h3>${spiceJourneyData[0].title}</h3>
     <p>${spiceJourneyData[0].description}</p>
@@ -194,34 +118,31 @@ const initJourney = () => {
   `;
 };
 
-const init = () => {
+const initHome = () => {
   renderTestimonial();
   startCarousel();
   initJourney();
 
-  hamburger.addEventListener("click", toggleNav);
-  navLinks.forEach((link) => link.addEventListener("click", handleSmoothScroll));
   filterButtons.forEach((btn) => btn.addEventListener("click", handleFilterClick));
-  spiceToggle.addEventListener("change", handleSpiceToggle);
+  if (spiceToggle) spiceToggle.addEventListener("change", handleSpiceToggle);
   journeySteps.forEach((btn) => btn.addEventListener("click", handleJourneyClick));
-  reservationForm.addEventListener("submit", handleReservationSubmit);
-  festivalSelect.addEventListener("change", handleFestivalChange);
-  document.querySelector(".slider-btn.prev").addEventListener("click", () => {
-    stopCarousel();
-    testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
-    renderTestimonial();
-    startCarousel();
-  });
-  document.querySelector(".slider-btn.next").addEventListener("click", () => {
-    stopCarousel();
-    testimonialIndex = (testimonialIndex + 1) % testimonials.length;
-    renderTestimonial();
-    startCarousel();
-  });
 
-  newsletterForm.addEventListener("submit", handleNewsletterSubmit);
-  yearSpan.textContent = new Date().getFullYear();
+  const prev = document.querySelector(".slider-btn.prev");
+  const next = document.querySelector(".slider-btn.next");
+  if (prev) {
+    prev.addEventListener("click", () => {
+      testimonialIndex = (testimonialIndex - 1 + testimonials.length) % testimonials.length;
+      renderTestimonial();
+      startCarousel();
+    });
+  }
+  if (next) {
+    next.addEventListener("click", () => {
+      testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+      renderTestimonial();
+      startCarousel();
+    });
+  }
 };
 
-document.addEventListener("DOMContentLoaded", init);
-window.addEventListener("resize", handleResize);
+document.addEventListener("DOMContentLoaded", initHome);
