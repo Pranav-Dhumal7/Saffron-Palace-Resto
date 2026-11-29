@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d0d25">
+  <title>Profile | Saffron Palace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="ornament-bar" aria-hidden="true"></div>
+    <div class="container nav-container">
+      <a class="logo" href="index.html" aria-label="Saffron Palace home">
+        <span class="logo-mark">ॐ</span>
+        Saffron Palace
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="index.html#menu">Menu</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link nav-link--mobile" href="reservation.html">Reservations</a>
+        <a class="nav-link" href="index.html#catering">Catering</a>
+        <a class="nav-link nav-link--mobile" href="profile.html">Profile</a>
+        <a class="nav-link" href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn cart-trigger" id="cart-trigger" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <a class="btn primary nav-reserve" href="reservation.html">Reservation</a>
+        <button class="auth-trigger" id="auth-trigger" type="button">
+          <span class="full-label">Login / Register</span>
+          <span class="short-label">Sign in</span>
+        </button>
+        <div class="user-menu" id="user-menu" hidden>
+          <button class="user-chip" id="user-chip" type="button" aria-haspopup="true" aria-expanded="false">
+            <img id="user-avatar" alt="" width="30" height="30" />
+            <span id="user-name">My profile</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown" hidden>
+            <a href="profile.html">My Profile</a>
+            <a href="reservation.html">Book a Table</a>
+            <button type="button" id="logout-btn">Log out</button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
+          <span></span>
+          <span class="spice-dot" aria-hidden="true">🌶️</span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Your Account</p>
+        <h1>Profile</h1>
+        <p>Manage the details we use for your reservations and table confirmations.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="card account-card" id="signed-out-card" hidden>
+          <h2 class="card-title">Sign in to view your profile</h2>
+          <p class="card-subtitle">Use your Google account to keep your name, email and mobile number saved for future visits.</p>
+          <button class="btn primary" type="button" data-open-auth>Login / Register</button>
+          <p class="field-hint">Already booked before? Sign in with the same Google account and your details will be waiting.</p>
+        </div>
+
+        <div class="card account-card" id="profile-card" hidden>
+          <div class="profile-head">
+            <img class="profile-avatar" id="profile-avatar" alt="Profile picture" width="76" height="76" />
+            <div class="profile-identity">
+              <h2 id="profile-display-name">Guest</h2>
+              <p id="profile-display-email"></p>
+            </div>
+            <button class="btn ghost" type="button" id="edit-profile-btn">Edit Profile</button>
+          </div>
+
+          <dl class="profile-facts">
+            <div><dt>Full Name</dt><dd id="profile-name">&mdash;</dd></div>
+            <div><dt>Email Address</dt><dd id="profile-email">&mdash;</dd></div>
+            <div><dt>Mobile Number</dt><dd id="profile-mobile">&mdash;</dd></div>
+          </dl>
+
+          <form class="card-form profile-form" id="profile-form" novalidate hidden>
+            <div class="field">
+              <label for="profile-input-name">Full Name</label>
+              <input id="profile-input-name" name="name" type="text" autocomplete="name" required aria-describedby="profile-error-name">
+              <p class="field-error" id="profile-error-name"></p>
+            </div>
+            <div class="field">
+              <label for="profile-input-email">Email Address</label>
+              <input id="profile-input-email" name="email" type="email" autocomplete="email" required aria-describedby="profile-error-email">
+              <p class="field-error" id="profile-error-email"></p>
+            </div>
+            <div class="field">
+              <label for="profile-input-mobile">Mobile Number</label>
+              <input id="profile-input-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-describedby="profile-error-mobile">
+              <p class="field-error" id="profile-error-mobile"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Save Changes</button>
+              <button type="button" class="btn ghost" id="cancel-edit">Cancel</button>
+            </div>
+          </form>
+
+          <p class="form-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+
+          <div class="account-links">
+            <a class="btn secondary-outline" href="reservation.html">Book a Table</a>
+            <button class="btn ghost" type="button" id="profile-logout">Log out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo">Saffron Palace</p>
+        <p>Crafting celebratory Indian dining since 1999.</p>
+        <p class="cultural-note">"Athithi Devo Bhava" &mdash; every guest is divine.</p>
+        <p class="footer-address">123, Main Street, Lohegaon, Pune, India</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html#menu">Menu</a>
+        <a href="reservation.html">Reservations</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html#catering">Catering</a>
+      </div>
+      <div>
+        <h4>Stay in Touch</h4>
+        <a href="tel:+912255550101">+91 22 5555 0101</a>
+        <a href="mailto:namaste@saffronpalace.in">namaste@saffronpalace.in</a>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">ॐ</a>
+          <a href="#" aria-label="Facebook">श्री</a>
+          <a href="#" aria-label="YouTube">राग</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 Saffron Palace. All rights reserved.</p>
+      <p class="ownership">Ownership and maintenance by Pranav Dhumal</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+  <script src="profile.js" defer></script>
+</body>
+</html>
