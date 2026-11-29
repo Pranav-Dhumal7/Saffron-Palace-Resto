@@ -477,7 +477,6 @@
     var authTrigger = document.getElementById("auth-trigger");
     var userMenu = document.getElementById("user-menu");
     var avatar = document.getElementById("user-avatar");
-    var name = document.getElementById("user-name");
 
     if (authTrigger) authTrigger.hidden = Boolean(user);
     if (userMenu) userMenu.hidden = !user;
@@ -490,7 +489,6 @@
       }
       avatar.alt = user.name ? user.name + " profile picture" : "Profile picture";
     }
-    if (user && name) name.textContent = user.name || user.email || "My profile";
   }
 
   function buildChrome() {

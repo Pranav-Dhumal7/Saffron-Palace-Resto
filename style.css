@@ -900,6 +900,11 @@ a {
   cursor: pointer;
 }
 
+/* The dropdown is toggled by clicking the profile button, so honour [hidden]. */
+.user-dropdown[hidden] {
+  display: none;
+}
+
 .user-dropdown a:hover,
 .user-dropdown button:hover {
   background: var(--ivory);
