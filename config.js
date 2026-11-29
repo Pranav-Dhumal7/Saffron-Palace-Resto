@@ -12,5 +12,5 @@
  * Sign-in stays disabled (with a visible notice) until this value is set.
  */
 window.SAFFRON_CONFIG = {
-  googleClientId: ""
+  googleClientId: "450749904179-bdb8n2754fc6psculcuqpuogesgp68nb.apps.googleusercontent.com"
 };
