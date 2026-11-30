@@ -11,6 +11,7 @@
     cart: "saffron.cart.v1",
     session: "saffron.session.v1",
     reservations: "saffron.reservations.v1",
+    orders: "saffron.orders.v1",
     profile: function (sub) {
       return "saffron.profile.v1." + sub;
     },
@@ -146,6 +147,11 @@
       badge.textContent = String(count);
       badge.hidden = count === 0;
     }
+
+    var continueBtn = document.getElementById("cart-continue");
+    if (continueBtn) continueBtn.disabled = count === 0;
+    var clearBtn = document.getElementById("cart-clear");
+    if (clearBtn) clearBtn.disabled = count === 0;
 
     var list = document.getElementById("cart-items");
     if (!list) return;
@@ -470,6 +476,90 @@
     });
   }
 
+  /* --------------------------------------------------------------- orders */
+
+  var SAVINGS_RATE = 0.1;
+  var ETA_BASE_MINUTES = 14;
+  var ETA_PER_ITEM_MINUTES = 3;
+  var ETA_MAX_MINUTES = 45;
+
+  function checkoutSummary(items) {
+    var lines = Array.isArray(items) ? items : cart.items();
+    var itemsTotal = 0;
+    var count = 0;
+    lines.forEach(function (entry) {
+      var qty = Number(entry.qty) || 0;
+      itemsTotal += qty * (Number(entry.price) || 0);
+      count += qty;
+    });
+    var savings = itemsTotal > 0 ? Math.round(itemsTotal * SAVINGS_RATE) : 0;
+    var etaMinutes = count > 0
+      ? Math.min(ETA_MAX_MINUTES, ETA_BASE_MINUTES + ETA_PER_ITEM_MINUTES * (count - 1))
+      : 0;
+    return {
+      itemsTotal: itemsTotal,
+      savings: savings,
+      grandTotal: itemsTotal - savings,
+      etaMinutes: etaMinutes,
+      count: count,
+      lines: lines.length,
+    };
+  }
+
+  function listOrders() {
+    var list = read(KEYS.orders, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function ordersForCurrentUser() {
+    var user = getUser();
+    if (!user) return [];
+    return listOrders().filter(function (entry) {
+      return entry.userSub === user.sub;
+    });
+  }
+
+  function nextOrderId() {
+    return "SP-" + Date.now().toString(36).toUpperCase().slice(-6);
+  }
+
+  function placeOrder() {
+    var user = getUser();
+    if (!user) throw new Error("Sign in to place your order.");
+
+    var items = cart.items().map(function (entry) {
+      return {
+        id: entry.id,
+        name: entry.name,
+        price: Number(entry.price) || 0,
+        qty: Number(entry.qty) || 0,
+        image: entry.image || "",
+      };
+    });
+    if (!items.length) throw new Error("Your cart is empty.");
+
+    var summary = checkoutSummary(items);
+    var order = {
+      id: nextOrderId(),
+      userSub: user.sub,
+      name: user.name,
+      email: user.email,
+      items: items,
+      itemsTotal: summary.itemsTotal,
+      savings: summary.savings,
+      grandTotal: summary.grandTotal,
+      etaMinutes: summary.etaMinutes,
+      status: "Confirmed",
+      createdAt: new Date().toISOString(),
+    };
+
+    var all = listOrders();
+    all.push(order);
+    write(KEYS.orders, all);
+    cart.persist([]);
+    return order;
+  }
+
   /* --------------------------------------------------------------- chrome */
 
   function syncHeader() {
@@ -513,7 +603,10 @@
       '<div class="cart-drawer-foot">' +
       '<div class="cart-total"><span>Total</span><strong id="cart-total">' + formatPrice(0) + "</strong></div>" +
       '<p class="cart-note">All prices in Indian Rupees (\u20b9), taxes included. Pay at the restaurant.</p>' +
+      '<div class="cart-actions">' +
+      '<button type="button" class="btn primary btn-block" id="cart-continue">Continue <span aria-hidden="true">\u203a</span></button>' +
       '<button type="button" class="btn secondary-outline" id="cart-clear">Clear cart</button>' +
+      "</div>" +
       "</div>";
     body.appendChild(drawer);
 
@@ -545,6 +638,12 @@
     drawer.querySelector("#cart-clear").addEventListener("click", function () {
       cart.clear();
       showToast("Cart cleared.");
+    });
+
+    drawer.querySelector("#cart-continue").addEventListener("click", function () {
+      if (!cart.count()) return;
+      closeCart();
+      window.location.href = "checkout.html";
     });
 
     drawer.addEventListener("click", function (event) {
@@ -689,6 +788,16 @@
       save: saveReservation,
       listForCurrentUser: reservationsForCurrentUser,
     },
+    checkout: {
+      summary: checkoutSummary,
+      savingsRate: SAVINGS_RATE,
+    },
+    orders: {
+      all: listOrders,
+      listForCurrentUser: ordersForCurrentUser,
+      place: placeOrder,
+    },
+    escapeHtml: escapeHtml,
     ui: {
       toast: showToast,
       openCart: openCart,

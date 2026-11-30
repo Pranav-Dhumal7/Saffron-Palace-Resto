@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d0d25">
+  <title>Checkout | Saffron Palace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="ornament-bar" aria-hidden="true"></div>
+    <div class="container nav-container">
+      <a class="logo" href="index.html" aria-label="Saffron Palace home">
+        <span class="logo-mark">ॐ</span>
+        Saffron Palace
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html#home">Home</a>
+        <a class="nav-link" href="index.html#menu">Menu</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link nav-link--mobile" href="reservation.html">Reservations</a>
+        <a class="nav-link" href="index.html#catering">Catering</a>
+        <a class="nav-link nav-link--mobile" href="profile.html">Profile</a>
+        <a class="nav-link nav-link--mobile" href="orders.html">My Orders</a>
+        <a class="nav-link" href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn cart-trigger" id="cart-trigger" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <a class="btn primary nav-reserve" href="reservation.html">Reservation</a>
+        <button class="auth-trigger" id="auth-trigger" type="button">
+          <span class="full-label">Login / Register</span>
+          <span class="short-label">Sign in</span>
+        </button>
+        <div class="user-menu" id="user-menu" hidden>
+          <button class="user-chip" id="user-chip" type="button" aria-haspopup="true" aria-expanded="false">
+            <img id="user-avatar" alt="" width="30" height="30" />
+            <span id="user-name">My Profile</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown" hidden>
+            <a href="profile.html">My Profile</a>
+            <a href="reservation.html">Book a Table</a>
+            <a href="orders.html">My Orders</a>
+            <button type="button" id="logout-btn">Log out</button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false">
+          <span></span>
+          <span class="spice-dot" aria-hidden="true">🌶️</span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Almost There</p>
+        <h1>Your Order</h1>
+        <p>Review your table order, check the bill and confirm &mdash; our kitchen starts cooking the moment you do.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="checkout-main" id="checkout-main" hidden>
+          <article class="card eta-card">
+            <span class="eta-icon" aria-hidden="true">⏱</span>
+            <div>
+              <h2 id="eta-title">Ready in 14 minutes</h2>
+              <p id="eta-sub">Shipment of 1 item</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">Items in your order</h2>
+            <div class="checkout-items" id="checkout-items"></div>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">Bill details</h2>
+            <dl class="bill-rows" id="bill-rows"></dl>
+          </article>
+
+          <article class="card policy-card">
+            <h2 class="card-title">Cancellation Policy</h2>
+            <p>Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.</p>
+          </article>
+
+          <div class="pay-bar" id="pay-bar">
+            <div class="pay-bar-total">
+              <strong id="pay-total">₹0</strong>
+              <span>Total</span>
+            </div>
+            <button type="button" class="btn pay-btn" id="confirm-order">Confirm your order <span aria-hidden="true">›</span></button>
+          </div>
+          <p class="checkout-note" id="checkout-note"></p>
+        </div>
+
+        <div class="card checkout-empty-card" id="checkout-empty" hidden>
+          <h2 class="card-title">Your cart is empty</h2>
+          <p class="card-subtitle">Add a dish from the menu and it will appear here for review.</p>
+          <a class="btn primary" href="index.html#menu">Browse the Menu</a>
+        </div>
+
+        <div class="card success-panel" id="checkout-success" hidden role="status" aria-live="polite">
+          <p class="success-mark" aria-hidden="true">✓</p>
+          <h2 class="card-title">Order confirmed</h2>
+          <p class="success-message">Thank you, <span id="success-name">guest</span>. Our kitchen has received your order and will bring it to your table.</p>
+          <dl class="success-facts">
+            <div><dt>Order number</dt><dd id="success-order-id"></dd></div>
+            <div><dt>Ready in</dt><dd id="success-eta"></dd></div>
+            <div><dt>Items</dt><dd id="success-items"></dd></div>
+            <div><dt>Grand total</dt><dd id="success-total"></dd></div>
+          </dl>
+          <p class="success-note">Track this order any time under My Orders. Cancellation is not possible once the order is packed.</p>
+          <div class="account-links">
+            <a class="btn primary" href="orders.html">View My Orders</a>
+            <a class="btn ghost" href="index.html#menu">Order Something Else</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo">Saffron Palace</p>
+        <p>Crafting celebratory Indian dining since 1999.</p>
+        <p class="cultural-note">"Athithi Devo Bhava" &mdash; every guest is divine.</p>
+        <p class="footer-address">123, Main Street, Lohegaon, Pune, India</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html#menu">Menu</a>
+        <a href="reservation.html">Reservations</a>
+        <a href="orders.html">My Orders</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html#catering">Catering</a>
+      </div>
+      <div>
+        <h4>Stay in Touch</h4>
+        <a href="tel:+912255550101">+91 22 5555 0101</a>
+        <a href="mailto:namaste@saffronpalace.in">namaste@saffronpalace.in</a>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">ॐ</a>
+          <a href="#" aria-label="Facebook">श्री</a>
+          <a href="#" aria-label="YouTube">राग</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 Saffron Palace. All rights reserved.</p>
+      <p class="ownership">Ownership and maintenance by Pranav Dhumal</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+  <script src="checkout.js" defer></script>
+</body>
+</html>

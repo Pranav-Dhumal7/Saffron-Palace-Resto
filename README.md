@@ -10,10 +10,12 @@ table reservations, Google Login / Register and user profiles.
 | `index.html` | Home page: hero, story, specialties, menu with Add to Cart, spice journey, gallery, reservation CTA, testimonials, catering, contact |
 | `reservation.html` | Dedicated reservation page (30-minute advance rule, validation, confirmation) |
 | `profile.html` | Profile view / edit (name, email, mobile number), sign-in and log out |
+| `checkout.html` | Cart checkout: preparation time, items, bill (items total, savings, grand total), cancellation policy, order confirmation |
+| `orders.html` | My Orders: confirmed order history for the signed-in account |
 
 Shared behaviour lives in `app.js` (cart, Google authentication, profile storage,
-reservation validation, header UI). Page-specific code: `script.js`, `reservation.js`,
-`profile.js`.
+reservation validation, order storage, header UI). Page-specific code: `script.js`,
+`reservation.js`, `profile.js`, `checkout.js`, `orders.js`.
 
 ## Run locally
 
@@ -42,8 +44,8 @@ configured – there is no fake login fallback.
 
 ## Data storage
 
-This project has no server, so a signed-in session, the profile (name, email, mobile)
-and reservation requests are stored in the browser's `localStorage`, keyed by the Google
-account ID. Profile details therefore persist across visits and sign-ins **on the same
+This project has no server, so a signed-in session, the profile (name, email, mobile),
+reservation requests and confirmed orders are stored in the browser's `localStorage`,
+keyed by the Google account ID. Profile details therefore persist across visits and sign-ins **on the same
 browser**. Reservations are not delivered to the restaurant automatically – a backend or
 email service would be needed for that.
