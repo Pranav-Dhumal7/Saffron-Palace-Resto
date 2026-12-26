@@ -7,7 +7,7 @@ table reservations, Google Login / Register and user profiles.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page: hero, story, specialties, menu with Add to Cart, spice journey, gallery, reservation CTA, testimonials, catering, contact |
+| `index.html` | Home page: hero, story, menu with Add to Cart, reservation CTA, catering, contact |
 | `reservation.html` | Dedicated reservation page (30-minute advance rule, validation, confirmation) |
 | `profile.html` | Profile view / edit (name, email, mobile number), sign-in and log out |
 | `checkout.html` | Cart checkout: preparation time, items, bill (items total, savings, grand total), cancellation policy, order confirmation |

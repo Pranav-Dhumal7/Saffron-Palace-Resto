@@ -238,6 +238,14 @@ a {
   font-weight: 600;
 }
 
+/* Light eyebrow text on dark backgrounds (hero banner, reservation band, page headers). */
+.hero .eyebrow,
+.reservations .eyebrow,
+.page-hero .eyebrow {
+  color: var(--gold);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -274,23 +282,6 @@ a {
   box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
 }
 
-.festival-banner {
-  background: #fff;
-}
-
-.festival-grid {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.highlight-card {
-  background: var(--accent-gradient);
-  color: #fff;
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
 .about-grid {
   display: grid;
   gap: 2rem;
@@ -319,38 +310,6 @@ a {
   margin-top: 1rem;
   font-size: 0.9rem;
   color: var(--royal-blue);
-}
-
-.specialties {
-  background: var(--ivory);
-}
-
-.specialty-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.special-card {
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  border: 1px solid rgba(99, 44, 13, 0.1);
-  box-shadow: var(--shadow);
-}
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.spice-indicator {
-  font-size: 1.2rem;
-}
-
-.dietary-tag {
-  font-weight: 600;
-  color: var(--emerald);
 }
 
 .menu {
@@ -449,78 +408,6 @@ a {
   opacity: 1;
 }
 
-.spice-journey {
-  background: linear-gradient(135deg, rgba(244, 162, 89, 0.15), rgba(27, 60, 115, 0.1));
-}
-
-.journey-grid {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.journey-map {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.journey-step {
-  border: 1px dashed var(--royal-blue);
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 0.9rem 1.2rem;
-  text-align: left;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.journey-step.active {
-  background: var(--royal-blue);
-  color: #fff;
-}
-
-.journey-detail {
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  border-left: 4px solid var(--maroon);
-  box-shadow: var(--shadow);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}
-
-.gallery-card {
-  overflow: hidden;
-  border-radius: var(--radius);
-  position: relative;
-  box-shadow: var(--shadow);
-}
-
-.gallery-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.gallery-card:hover img {
-  transform: scale(1.1);
-}
-
-.gallery-card figcaption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1rem;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), transparent);
-  color: #fff;
-}
-
 .reservations {
   background: linear-gradient(120deg, rgba(109, 13, 37, 0.95), rgba(27, 60, 115, 0.95));
   color: #fff;
@@ -571,46 +458,6 @@ a {
   font-weight: 600;
 }
 
-.testimonials {
-  background: #fff;
-}
-
-.testimonial-slider {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1rem;
-  align-items: center;
-  background: var(--ivory);
-  border-radius: var(--radius);
-  padding: 2rem;
-  box-shadow: var(--shadow);
-  border: 2px dashed rgba(252, 211, 77, 0.7);
-}
-
-.slider-btn {
-  border: none;
-  background: var(--accent-gradient);
-  color: #fff;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.testimonial-content {
-  text-align: center;
-}
-
-.testimonial-text {
-  font-style: italic;
-  font-size: 1.1rem;
-}
-
-.spice-stars {
-  color: var(--gold);
-  font-size: 1.2rem;
-}
-
 .catering-grid {
   display: grid;
   gap: 1.5rem;
@@ -658,6 +505,10 @@ a {
   background: var(--charcoal);
   color: #eee;
   padding: 3rem 0 1.5rem;
+}
+
+.site-footer .logo {
+  color: var(--gold);
 }
 
 .footer-grid {
@@ -710,14 +561,9 @@ a {
 }
 
 @media (min-width: 768px) {
-  .festival-grid {
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
-  }
   .about-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .specialty-grid,
   .reservation-wrapper,
   .catering-grid,
   .contact-grid {
@@ -725,9 +571,6 @@ a {
   }
   .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .journey-grid {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
